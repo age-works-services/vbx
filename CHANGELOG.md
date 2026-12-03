@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- New VMs use `cache: mmap` for writable 9p workspace mounts so fresh guest reads see host-side Git changes more reliably. Guest file watchers can miss edits. Existing VMs keep their mount settings.
+
 ## v0.1.1
 
 ### Added

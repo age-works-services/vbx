@@ -26,12 +26,12 @@ mounts:
     mountPoint: '/workspaces/project'
     writable: true
     9p:
-      cache: loose
+      cache: mmap
   - location: '/host/extra'
     mountPoint: '/workspaces/extra'
     writable: true
     9p:
-      cache: loose
+      cache: mmap
   - location: '/host/reference'
     mountPoint: '/workspaces/reference'
     writable: false

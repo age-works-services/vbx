@@ -122,11 +122,12 @@ explicit commands start there. VS Code opens that directory when no extra mounts
 exist, or `/workspaces` when additional directories are mounted. `launch.folder`
 overrides the editor folder only.
 
-New VMs use `cache: loose` on writable 9p workspace mounts so editors can
-receive file-change notifications for guest-side edits. Loose caching can
-make host-side changes temporarily stale inside the guest. Read-only mounts
-and retained-data mounts keep Lima's defaults. Existing VMs keep their current
-mount settings.
+New VMs use `cache: mmap` on writable 9p workspace mounts. This keeps
+memory-mapped file access and avoids the loose metadata caching that can hide
+host-side Git changes from fresh reads in the guest. Guest editors may need a
+manual refresh because inotify can miss both host-side and guest-side changes
+on these mounts. Read-only mounts and retained-data mounts keep Lima's defaults.
+Existing VMs keep their current mount settings.
 
 Use two-space indentation and the block structure shown above. The parser
 supports plain scalars, single-quoted strings (escape `'` as `''`), JSON-compatible
