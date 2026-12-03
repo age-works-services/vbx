@@ -16,11 +16,11 @@ func Render(assets fs.FS, c config.Config, p project.Project, bindings ...state.
 	}
 	quote := func(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
 	var out strings.Builder
-	writeMount := func(host, guest string, writable, looseCache bool) {
+	writeMount := func(host, guest string, writable, workspaceCache bool) {
 		fmt.Fprintf(&out, "  - location: %s\n    mountPoint: %s\n    writable: %t\n", quote(host), quote(guest), writable)
-		if looseCache {
-			// Reuse 9p inodes so guest-side file watchers can see edits.
-			out.WriteString("    9p:\n      cache: loose\n")
+		if workspaceCache {
+			// Avoid loose metadata caching for host-side workspace changes.
+			out.WriteString("    9p:\n      cache: mmap\n")
 		}
 	}
 	for _, line := range strings.Split(strings.TrimSuffix(string(b), "\n"), "\n") {
